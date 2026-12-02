@@ -1,0 +1,23 @@
+name: Bug report
+description: Something fails or does not do what the README says.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      placeholder: "e.g. the command in the README fails with an error"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Operating system, versions of the tools involved, and the command you ran.
