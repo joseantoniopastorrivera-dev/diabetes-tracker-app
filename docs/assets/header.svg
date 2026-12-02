@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="t d">
+  <title id="t">Diabetes Tracker</title>
+  <desc id="d">Header: Diabetes Tracker, Federico: a Telegram bot that logs diabetes data. Pills: Text / voice / photo, Gemini, Confirm, SQLite.</desc>
+  <style>
+    .f { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  </style>
+  <rect width="1280" height="400" rx="28" fill="#fbfbfd"/>
+  <circle cx="1170" cy="70" r="16" fill="#4285F4"/>
+  <circle cx="1212" cy="70" r="16" fill="#EA4335"/>
+  <circle cx="1170" cy="112" r="16" fill="#FBBC04"/>
+  <circle cx="1212" cy="112" r="16" fill="#34A853"/>
+  <text x="64" y="150" class="f" font-size="92" font-weight="800" fill="#1f2328" letter-spacing="-2">Diabetes Tracker</text>
+  <text x="68" y="205" class="f" font-size="30" font-weight="500" fill="#59636e">Federico: a Telegram bot that logs diabetes data</text>
+  <g class="f" text-anchor="middle">
+    <rect x="64" y="270" width="395" height="64" rx="32" fill="#4285F4"/>
+    <text x="262" y="313" font-size="30" font-weight="600" fill="#ffffff">Text / voice / photo</text>
+    <text x="499" y="313" font-size="30" fill="#8c959f">→</text>
+    <rect x="538" y="270" width="168" height="64" rx="32" fill="#EA4335"/>
+    <text x="622" y="313" font-size="30" font-weight="600" fill="#ffffff">Gemini</text>
+    <text x="745" y="313" font-size="30" fill="#8c959f">→</text>
+    <rect x="785" y="270" width="184" height="64" rx="32" fill="#FBBC04"/>
+    <text x="877" y="313" font-size="30" font-weight="600" fill="#1f2328">Confirm</text>
+    <text x="1009" y="313" font-size="30" fill="#8c959f">→</text>
+    <rect x="1048" y="270" width="168" height="64" rx="32" fill="#34A853"/>
+    <text x="1132" y="313" font-size="30" font-weight="600" fill="#ffffff">SQLite</text>
+  </g>
+</svg>
