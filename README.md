@@ -1,89 +1,141 @@
-# 🤖 Federico: asistente de registro para la diabetes (v2)
+<p align="center">
+  <img src="docs/assets/header.svg" alt="Diabetes Tracker: Federico, a Telegram bot that logs diabetes data" width="100%">
+</p>
 
-Federico es un bot de Telegram que registra el día a día de una persona con diabetes a partir de **texto, notas de voz o capturas del sensor de glucosa**. Usa la IA multimodal de Google Gemini para extraer los datos y **siempre pide confirmación antes de guardarlos**.
+<p align="center"><b>Federico logs the daily life of a person with diabetes from text, voice notes or glucose sensor screenshots, and always asks before saving.</b></p>
 
-Es el prototipo funcional del proyecto emprendedor *Diabetes Tracker App*.
+Federico is a Telegram bot. It uses Google Gemini's multimodal AI to extract the data, shows what it understood and saves it only after you confirm. It is the working prototype of the entrepreneurship project *Diabetes Tracker App*.
 
-> Herramienta de registro y apoyo. No sustituye el criterio de tu equipo médico. No recomienda dosis ni tratamientos.
+> Federico is a logging and support tool. It does not replace your medical team's judgement, and it never recommends doses or treatments.
+
+```text
+   INPUT           EXTRACT          CONFIRM           STORE
+ +--------+      +--------+      +----------+      +--------+
+ | text   | -->  | Gemini | -->  | save     | -->  | SQLite |
+ | voice  |      | fields |      | correct  |      | + undo |
+ | photo  |      |        |      | discard  |      |        |
+ +--------+      +--------+      +----------+      +--------+
+```
 
 ---
 
-## 💡 El proyecto: Diabetes Tracker App
+## Features
 
-**«Tu diabetes, contada en 10 segundos.»** Federico es el primer paso de una app multiplataforma para quitar la **fatiga del registro**: hablas o haces una foto, la IA lo ordena y tú solo confirmas.
-
-- **Modelo *freemium*:** el registro básico es gratis para siempre. El Premium (2,99 €/mes o 24,99 €/año) añade el informe para el endocrino, el modo cuidador, la exportación y los recordatorios.
-- **Hoja de ruta:** prototipo en Telegram (2026) → piloto con 5 a 10 usuarios (1.er trimestre de 2027) → beta multiplataforma (2.º trimestre de 2027) → lanzamiento en las tiendas (2.º semestre de 2027).
-
-| Documento | Qué contiene |
-|---|---|
-| [`docs/producto.md`](docs/producto.md) | Ficha de producto, funciones gratis y Premium, requisitos de calidad y límites |
-| [`docs/modelo-de-negocio.md`](docs/modelo-de-negocio.md) | Lean Canvas, precios, margen y punto de equilibrio |
-| [`docs/hoja-de-ruta.md`](docs/hoja-de-ruta.md) | Fases y estado de cada una |
-| [`docs/decisiones.md`](docs/decisiones.md) | Por qué se hizo cada cosa |
-
-El plan de empresa completo (mercado, competencia y marketing) se elaboró como proyecto emprendedor de IPE II: [memoria del proyecto](https://github.com/joseantoniopastorrivera-dev/personal-employability-pathway-ii/tree/main/el-emprendimiento-y-la-idea).
+| Feature | What it does |
+| --- | --- |
+| Multimodal logging | Accepts text, voice notes and sensor screenshots. |
+| Mandatory confirmation | Shows what it understood with three buttons: save, correct or discard. A correction can be spoken naturally, for example "eran 3 de rápida" ("it was 3 units of rapid insulin"). |
+| Stored data | Glucose, rapid and basal insulin, carbohydrates, meals with times, exercise, hypoglycaemia, symptoms, notes and the sensor graph points. |
+| Doubtful readings | Asks you to check any implausible value, such as 900 mg/dL. |
+| Descriptive summaries | `/hoy` and `/semana` report totals, mean glucose, time in range (70-180) and hypoglycaemia events. |
+| Undo | `/deshacer` cancels the last saved record without deleting it. |
+| Privacy | Answers only the Telegram IDs on the allow list. |
 
 ---
 
-## 🚀 Qué hace
+## The project: Diabetes Tracker App
 
-- **Registro multimodal:** texto, notas de voz y capturas del sensor.
-- **Confirmación obligatoria:** muestra lo que ha entendido con tres botones: ✅ Guardar, ✏️ Corregir o ❌ Descartar. Para corregir basta con decir "eran 3 de rápida".
-- **Datos que guarda:** glucosa, insulina rápida y basal, hidratos, comidas con hora, ejercicio, hipoglucemias, síntomas, notas y los puntos de la gráfica del sensor.
-- **Avisos de lectura dudosa:** si un valor no es plausible (por ejemplo, 900 mg/dL), pide revisarlo.
-- **Resúmenes descriptivos:** `/hoy` y `/semana` (totales, glucosa media, tiempo en rango 70-180 e hipoglucemias).
-- **`/deshacer`:** anula el último registro guardado sin borrarlo.
-- **Privado:** solo responde a los IDs de Telegram de la lista blanca.
+**"Your diabetes, logged in 10 seconds."** Federico is the first step towards a cross-platform app that removes **logging fatigue**: you speak or take a photo, the AI sorts it out and you only confirm.
 
-## 📂 Estructura
+| Aspect | Plan |
+| --- | --- |
+| Business model | Freemium. Basic logging stays free; Premium (EUR 2.99 a month or EUR 24.99 a year) adds the report for the endocrinologist, caregiver mode, export and reminders. |
+| Roadmap | Telegram prototype (2026), pilot with 5 to 10 users (Q1 2027), cross-platform beta (Q2 2027), store launch (H2 2027). |
 
-```
-Diabetes-Tracker-App/
-├── bot.py              # Punto de entrada: monta las capas y arranca
-├── config.py           # Lectura del .env, zona horaria y lista blanca
-├── modelos.py          # Registro, estados, Resumen y avisos de rango
-├── datos/
-│   └── repositorio.py  # SQLite y migraciones (PRAGMA user_version)
-├── ia/
-│   ├── extractor.py    # Interfaz Extractor y esquema DatosExtraidos (Pydantic)
-│   └── gemini.py       # Implementación con Google Gemini (asíncrona)
-├── servicios.py        # Lógica: analizar, confirmar, corregir, deshacer, resúmenes
-├── presentacion.py     # Formato HTML de los mensajes
-├── telegram_bot.py     # Handlers, botones, comandos y lista blanca
-├── tests/              # pytest (sin red ni API: usa un extractor falso)
-└── docs/decisiones.md  # Por qué se hizo cada cosa
-```
+<details>
+<summary><b>Project documents (in Spanish)</b></summary>
 
-## 🛠️ Tecnologías
+| Document | Contents |
+| --- | --- |
+| [`docs/producto.md`](docs/producto.md) | Product sheet, free and Premium features, quality requirements and limits |
+| [`docs/modelo-de-negocio.md`](docs/modelo-de-negocio.md) | Lean Canvas, pricing, margin and break-even point |
+| [`docs/hoja-de-ruta.md`](docs/hoja-de-ruta.md) | Phases and the status of each one |
+| [`docs/decisiones.md`](docs/decisiones.md) | The reasons behind each decision |
 
-Python 3.13 · python-telegram-bot 22 · google-genai · Pydantic · SQLite · pytest
+The full business plan (market, competition and marketing) was written as the entrepreneurship project for IPE II: [project report](https://github.com/joseantoniopastorrivera-dev/personal-employability-pathway-ii/tree/main/el-emprendimiento-y-la-idea).
 
-## ⚙️ Instalación
+</details>
 
-1. Clona el repositorio y crea el entorno virtual:
+---
+
+## Getting started
+
+1. Clone the repository and create the virtual environment:
+
    ```bash
    git clone https://github.com/joseantoniopastorrivera-dev/diabetes-tracker-app.git
-   cd Diabetes-Tracker-App
+   cd diabetes-tracker-app
    python -m venv .venv
    source .venv/Scripts/activate   # Windows (Git Bash)
    pip install -r requirements.txt
    ```
-2. Copia `.env.example` como `.env` y rellénalo. `ALLOWED_USER_IDS` es obligatorio: sin él, el bot no arranca. Para saber tu ID, escribe a @userinfobot. Si alguien no autorizado escribe al bot, su ID aparece en el log como "Acceso denegado".
-3. Arranca el bot:
+
+2. Copy `.env.example` to `.env` and fill it in. `ALLOWED_USER_IDS` is required: without it the bot refuses to start. To find your ID, message @userinfobot. When someone without access writes to the bot, the log records their ID as "Acceso denegado".
+3. Start the bot:
+
    ```bash
    python bot.py
    ```
-   La primera vez migra automáticamente una base de datos de la v1, conservando sus registros. Haz antes una copia de seguridad.
 
-## 🧪 Tests
+   On the first run it migrates a v1 database automatically and keeps its records. Back up the database first.
+
+Run the tests with:
 
 ```bash
 python -m pytest
 ```
 
-## 🔐 Privacidad
+The tests need no network or API: they use a fake extractor.
 
-- La base de datos (`*.db`), las copias (`backups/`) y el `.env` no se suben nunca al repositorio.
-- A Gemini solo se envía el mensaje que se está procesando.
-- Los logs no contienen datos de salud ni el token del bot.
+---
+
+## Architecture
+
+<details>
+<summary><b>Repository layout</b></summary>
+
+```text
+diabetes-tracker-app/
++-- bot.py              entry point: wires the layers and starts the bot
++-- config.py           reads .env, time zone and allow list
++-- modelos.py          records, states, summary and range warnings
++-- datos/
+|   +-- repositorio.py  SQLite and migrations (PRAGMA user_version)
++-- ia/
+|   +-- extractor.py    Extractor interface and DatosExtraidos schema (Pydantic)
+|   +-- gemini.py       asynchronous Google Gemini implementation
++-- servicios.py        logic: analyse, confirm, correct, undo, summaries
++-- presentacion.py     HTML formatting of the messages
++-- telegram_bot.py     handlers, buttons, commands and allow list
++-- tests/              pytest suite
++-- docs/               product, business and decision records
+```
+
+</details>
+
+| Layer | Technology |
+| --- | --- |
+| Language | Python 3.13 |
+| Telegram | python-telegram-bot 22 |
+| AI | google-genai (Gemini) |
+| Validation | Pydantic |
+| Storage | SQLite |
+| Tests | pytest |
+
+---
+
+## Privacy
+
+| Rule | Detail |
+| --- | --- |
+| Nothing sensitive in git | The database (`*.db`), backups (`backups/`) and `.env` are never committed. |
+| Minimal data to Gemini | Only the message being processed is sent. |
+| Clean logs | Logs contain no health data and no bot token. |
+
+---
+
+## Maintainer
+
+| | Name | GitHub | Role |
+| --- | --- | --- | --- |
+| <img src="https://github.com/joseantoniopastorrivera-dev.png?size=120" width="60" height="60" alt="José Antonio Pastor Rivera"> | **José Antonio Pastor Rivera** | [@joseantoniopastorrivera-dev](https://github.com/joseantoniopastorrivera-dev) | Creator |
