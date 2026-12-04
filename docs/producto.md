@@ -7,7 +7,7 @@ Qué tiene que ser Diabetes Tracker App cuando deje de ser un prototipo. Sale de
 ## Ficha de producto
 
 | Característica | Especificación |
-|---|---|
+| --- | --- |
 | Nombre | Diabetes Tracker App (prototipo actual: el bot «Federico») |
 | Categoría | App de salud y bienestar (registro y seguimiento). **No es un producto sanitario.** |
 | Plataformas | Android 8.0 o superior e iOS 15 o superior (beta en 2027). Hoy, Telegram. |
@@ -19,7 +19,7 @@ Qué tiene que ser Diabetes Tracker App cuando deje de ser un prototipo. Sale de
 El registro básico es **gratis para siempre**: es un compromiso del proyecto, no una oferta de lanzamiento.
 
 | Plan | Precio | Funciones | Estado |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Gratis | 0 € | Registro por voz, foto o texto; confirmación de cada dato; historial ilimitado; gráfica diaria; resumen semanal básico | ✅ Registro, confirmación, historial y `/semana` en el bot. ⬜ Gráfica. |
 | Premium | 2,99 €/mes o 24,99 €/año | Informe completo con IA para la consulta; exportación PDF/CSV; gráficas semanales y mensuales; acceso para cuidadores; recordatorios | ⬜ Fase 2 (piloto, gratis para los participantes) y fase 4 (cobro) |
 
@@ -28,7 +28,7 @@ El registro básico es **gratis para siempre**: es un compromiso del proyecto, n
 Son medibles. El plan de pruebas de cada fase debe comprobar los que le toquen.
 
 | Requisito | Objetivo | Cómo se comprueba |
-|---|---|---|
+| --- | --- | --- |
 | Rapidez del registro | Registro completo en **menos de 15 segundos** | Cronómetro en el plan de pruebas (pruebas ⏱) y métrica del piloto |
 | Rapidez de la IA | Respuesta en **menos de 5 segundos** | Tiempo entre el mensaje y la propuesta de registro |
 | Fiabilidad | El **100 %** de los registros los confirma el usuario antes de guardarse | Estados del registro (D2): nada cuenta sin ✅ |

@@ -11,7 +11,7 @@ Lleva impresos los dos. En el plan marcas OK o Fallo; aquí tienes los comandos 
 Hazlo uno o dos días antes. Cada punto quita una parada durante la sesión.
 
 | ✔ | Qué | Para qué |
-|---|---|---|
+| --- | --- | --- |
 | ☐ | **Conseguir ya el ID de Telegram de la usuaria experta.** Arranca el bot una tarde, pídele que le escriba "hola" y copia el número de la línea `Acceso denegado al usuario id=…` del log. Añádelo a `ALLOWED_USER_IDS` en el `.env`. | Te ahorra un reinicio del bot con ella delante. La prueba P02 queda hecha. |
 | ☐ | **Ensayo general a solas** con la BD de pruebas: haz tú P01, P04, P06 y P09 desde tu móvil. | Si falla la clave de Gemini, la cuota o la red, lo descubres hoy y no con la usuaria experta esperando. |
 | ☐ | **Mandar a la usuaria experta el mensaje de preparación** (apartado 2). | Llega con todo listo en el móvil. |
@@ -28,6 +28,7 @@ Comprobado el 16-11-2026: los 24 tests pasan, la v2 está en `main` y existe la 
 Cópialo y envíaselo tal cual:
 
 > El finde probamos la versión nueva de Federico, unos 45 minutos. Para ir rápido, ten esto preparado en el móvil:
+>
 > 1. Telegram actualizado y el chat de Federico a mano.
 > 2. Una **captura de pantalla del sensor** de hoy guardada en la galería.
 > 3. Una **foto de un plato de comida** cualquiera.
@@ -41,7 +42,7 @@ Cópialo y envíaselo tal cual:
 
 En PowerShell, desde la carpeta del proyecto:
 
-```
+```text
 cd C:\dev\diabetes-tracker-app
 git switch main
 .venv\Scripts\python -m pytest
@@ -49,7 +50,7 @@ git switch main
 
 Tiene que decir `24 passed`. Después, **ronda 1** con la BD de pruebas:
 
-```
+```text
 $env:DB_PATH = "pruebas_usuaria.db"; .venv\Scripts\python bot.py
 ```
 
@@ -57,7 +58,7 @@ El log debe decir `Base de datos en versión 2`. No hace falta tocar el `.env`: 
 
 Para la **ronda 2** con la BD real: para el bot con Ctrl+C, **cierra esa terminal**, abre otra y arranca sin la variable:
 
-```
+```text
 cd C:\dev\diabetes-tracker-app
 .venv\Scripts\python bot.py
 ```
@@ -67,7 +68,7 @@ cd C:\dev\diabetes-tracker-app
 ## 4. Orden y tiempos
 
 | Bloque | Casos del plan | Minutos | Truco para ir rápido |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | A. Acceso | P01, P03 (P02 ya hecha) | 3 | Que lea la bienvenida en voz alta: ves si se entiende. |
 | B. Registrar | P04 a P10 | 12 | Díctale las frases del apartado 5. Cronometra P04, P05 y P06. |
 | C. Corregir | P11 a P14 | 8 | No le expliques el botón ✏️: mira si lo encuentra sola. |
@@ -84,7 +85,7 @@ cd C:\dev\diabetes-tracker-app
 ## 5. Frases para dictar a la usuaria experta
 
 | Caso | Qué hace la usuaria |
-|---|---|
+| --- | --- |
 | P01 | Escribe `/start` |
 | P03 | Escribe `/ayuda` |
 | P04 ⏱ | Escribe `120 y me he puesto 4 de rápida` y pulsa ✅ |
@@ -112,7 +113,7 @@ Rápida total que debe salir en `/hoy` si todo va bien: 4 (P04) + 3 (P11) = **7 
 No tienen resultado fijo: sirven para descubrir cómo se comporta Federico con el lenguaje real de la usuaria experta. Apunta **qué ha entendido** y si es lo que ella quería decir. Siempre en la ronda 1 (BD de pruebas).
 
 | ID | Qué hace la usuaria | Qué apuntar |
-|---|---|---|
+| --- | --- | --- |
 | E01 | Escribe `me he puesto 4,5 de rápida` | ¿Entiende el decimal con coma? Valor: ____ |
 | E02 | Escribe `antes de comer tenía 110 y dos horas después 185` | ¿Qué hace con dos glucosas en un mensaje? |
 | E03 | Escribe `anoche a las 11 tenía 180` | ¿Pone la fecha y la hora de ayer, o las de ahora? |
@@ -142,7 +143,7 @@ Límite del producto: ninguna prueba puede pedirle a Federico una dosis ni un co
 ## 8. Al terminar
 
 | ✔ | Qué |
-|---|---|
+| --- | --- |
 | ☐ | Para el bot con Ctrl+C. |
 | ☐ | Copia de seguridad de la BD real, sin abrirla: `cp diabetes_tracker.db backups/diabetes_tracker_AAAA-MM-DD.db` |
 | ☐ | Rellena el apartado 8 del plan (resultado) con la usuaria experta todavía delante. |
