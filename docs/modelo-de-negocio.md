@@ -18,7 +18,7 @@ El problema que resuelve es la **fatiga del registro**: anotar cada día glucosa
 ## Cómo se financia
 
 | Concepto | Valor | Origen |
-|---|---|---|
+| --- | --- | --- |
 | Premium | 2,99 €/mes o 24,99 €/año (IVA incluido) | Un 40 % por debajo de mySugr Pro (4,99 €/mes en la App Store española) |
 | Margen por usuario Premium | 1,90 €/mes (mensual) · 1,26 €/mes (anual) | Precio sin IVA − comisión de la tienda (15 %) − IA (≈ 0,20 €) * |
 | Costes fijos | ≈ 70 €/mes | Servidor, cuentas de desarrollador, dominio y asesoría * |

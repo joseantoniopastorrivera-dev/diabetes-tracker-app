@@ -11,7 +11,7 @@ Abre una sesión en `C:\dev\diabetes-tracker-app` y empieza con algo así:
 Documentos que completan este informe (léelos solo si hacen falta):
 
 | Documento | Qué contiene |
-|---|---|
+| --- | --- |
 | `docs/hoja-de-ruta.md` | Fases 1-4 con su estado (⬜ 🟡 ✅) |
 | `docs/decisiones.md` | Decisiones D1-D13 con su motivo |
 | `docs/producto.md` | Ficha de producto, Gratis frente a Premium y requisitos de calidad medibles |
@@ -34,7 +34,7 @@ Documentos que completan este informe (léelos solo si hacen falta):
 Qué hace ya la v2:
 
 | Función | Dónde |
-|---|---|
+| --- | --- |
 | Registro por texto, voz y foto del sensor con Gemini (salida estructurada con Pydantic) | `ia/gemini.py` |
 | Confirmación obligatoria: ✅ Guardar · ✏️ Corregir · ❌ Descartar | `telegram_bot.py`, `servicios.py` |
 | Esquema completo (10 campos y gráfica del sensor) con migración de la v1 | `datos/repositorio.py` |
@@ -62,7 +62,7 @@ Arquitectura por capas: `modelos` → `datos` → `ia` (interfaz `Extractor`) �
 La lista de funciones está en `docs/hoja-de-ruta.md`. Lo que hay que decidir **antes** de escribir código (la skill `phased-development:prepare-phase` lo plantea como plan por pasos):
 
 | Decisión | Opciones | Mi recomendación |
-|---|---|---|
+| --- | --- | --- |
 | **Dónde corre el bot** con 5-10 usuarios | Portátil (polling) · VPS en la UE | VPS en la UE (Hetzner u OVH, 5-15 €/mes, según la memoria). Con el portátil, el piloto se cae cada vez que se apaga. |
 | **Cómo se da de alta** un usuario del piloto (sustituye a la lista blanca) | Lista blanca ampliada · código de invitación · alta abierta con consentimiento | Código de invitación de un solo uso + consentimiento explícito en el alta. Controla quién entra sin editar el `.env`. |
 | **Consentimiento RGPD** | Texto en `/start` · registro del consentimiento en BD | Tabla `consentimientos` (usuario, versión del texto, fecha). Hay que poder demostrarlo. |
