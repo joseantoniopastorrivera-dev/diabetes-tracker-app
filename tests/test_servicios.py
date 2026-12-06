@@ -129,3 +129,53 @@ async def test_resumen_dia_y_semana_solo_cuentan_confirmados(repo):
     assert semana.tiempo_en_rango == 50.0  # 150 dentro, 60 fuera
     assert semana.dias_con_registro == 2
     assert sin_confirmar.id not in {r.id for r in semana.registros}
+
+
+# ---------- Hora del suceso ----------
+# MOMENTO_UTC son las 14:30 del 5/11 en Madrid.
+
+async def test_analizar_guarda_la_hora_del_suceso_y_la_del_mensaje(repo):
+    s = servicio(repo, glucosa=120, fecha_hora_suceso="2026-11-05 14:00")
+    r = await s.analizar(USUARIA, None, Entrada(momento=MOMENTO_UTC, texto="hace media hora tenía 120"))
+
+    guardado = repo.obtener(r.id)
+    assert guardado.fecha_hora == datetime(2026, 11, 5, 14, 0)
+    assert guardado.fecha_hora_registro == datetime(2026, 11, 5, 14, 30)
+
+
+@pytest.mark.parametrize("hora_ia, esperada", [
+    (None, datetime(2026, 11, 5, 14, 30)),                 # no se dijo: la del mensaje
+    ("a las tantas", datetime(2026, 11, 5, 14, 30)),       # ilegible: la del mensaje
+    ("2026-11-05 14:33", datetime(2026, 11, 5, 14, 30)),   # relojes desfasados: la del mensaje
+    ("2026-11-04 23:00", datetime(2026, 11, 4, 23, 0)),    # "anoche a las 11"
+    ("2026-11-05 23:50", datetime(2026, 11, 4, 23, 50)),   # captura posterior al mensaje: de ayer
+    ("2026-11-08 10:00", datetime(2026, 11, 5, 14, 30)),   # futuro imposible: la del mensaje
+])
+async def test_hora_del_suceso_valida_lo_que_da_la_ia(repo, hora_ia, esperada):
+    s = servicio(repo, glucosa=120, fecha_hora_suceso=hora_ia)
+    r = await s.analizar(USUARIA, None, Entrada(momento=MOMENTO_UTC, texto="120"))
+    assert repo.obtener(r.id).fecha_hora == esperada
+
+
+async def test_corregir_cambia_la_hora_si_la_correccion_la_menciona(repo):
+    s = servicio(repo, glucosa=120)
+    r = await s.analizar(USUARIA, None, Entrada(momento=MOMENTO_UTC, texto="120"))
+
+    s.extractor.respuesta = DatosExtraidos(glucosa=120, fecha_hora_suceso="2026-11-05 10:00")
+    await s.corregir(USUARIA, r.id, Entrada(momento=MOMENTO_UTC, texto="fue a las 10"))
+
+    assert s.extractor.recibido[-1].corrige_a.fecha_hora_suceso == "2026-11-05 14:30"
+    corregido = repo.obtener(r.id)
+    assert corregido.fecha_hora == datetime(2026, 11, 5, 10, 0)
+    assert corregido.fecha_hora_registro == datetime(2026, 11, 5, 14, 30)
+
+
+async def test_corregir_conserva_la_hora_si_la_ia_no_la_devuelve(repo):
+    s = servicio(repo, glucosa=120, fecha_hora_suceso="2026-11-05 10:00")
+    r = await s.analizar(USUARIA, None, Entrada(momento=MOMENTO_UTC, texto="a las 10 tenía 120"))
+
+    s.extractor.respuesta = DatosExtraidos(glucosa=130)
+    una_hora_despues = datetime(2026, 11, 5, 14, 30, tzinfo=timezone.utc)
+    await s.corregir(USUARIA, r.id, Entrada(momento=una_hora_despues, texto="eran 130"))
+
+    assert repo.obtener(r.id).fecha_hora == datetime(2026, 11, 5, 10, 0)

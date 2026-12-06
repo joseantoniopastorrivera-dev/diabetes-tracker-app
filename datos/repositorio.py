@@ -43,6 +43,12 @@ MIGRACIONES: list[list[str]] = [
         )""",
         "CREATE INDEX idx_registros_usuario_fecha ON registros(usuario_id, fecha_hora)",
     ],
+    # 3 · fecha_hora pasa a ser la hora del suceso; la del mensaje se guarda aparte.
+    # En los registros anteriores las dos coinciden: se guardaron a la hora del mensaje.
+    [
+        "ALTER TABLE registros ADD COLUMN fecha_hora_registro TEXT",
+        "UPDATE registros SET fecha_hora_registro = fecha_hora",
+    ],
 ]
 
 CAMPOS_DATOS = ("glucosa", "insulina_rapida", "insulina_basal", "hidratos_hc", "comida",
@@ -90,10 +96,12 @@ class Repositorio:
 
     def guardar(self, registro: Registro) -> int:
         """Inserta el registro (normalmente en estado pendiente) y su tendencia."""
-        columnas = ("fecha_hora", "usuario_id", "usuario_alias", "texto_original", "estado") + CAMPOS_DATOS
+        columnas = ("fecha_hora", "fecha_hora_registro", "usuario_id", "usuario_alias", "texto_original",
+                    "estado") + CAMPOS_DATOS
+        registrado = registro.fecha_hora_registro or registro.fecha_hora
         valores = (
-            registro.fecha_hora.strftime(FORMATO_FECHA), registro.usuario_id, registro.usuario_alias,
-            registro.texto_original, registro.estado.value,
+            registro.fecha_hora.strftime(FORMATO_FECHA), registrado.strftime(FORMATO_FECHA),
+            registro.usuario_id, registro.usuario_alias, registro.texto_original, registro.estado.value,
             *(getattr(registro, c) for c in CAMPOS_DATOS),
         )
         huecos = ", ".join("?" for _ in columnas)
@@ -104,12 +112,13 @@ class Repositorio:
         return registro.id
 
     def actualizar_datos(self, registro: Registro) -> None:
-        """Sobrescribe los datos extraídos (tras una corrección) y la tendencia."""
+        """Sobrescribe los datos extraídos (tras una corrección), la hora del suceso y la tendencia."""
         asignaciones = ", ".join(f"{c} = ?" for c in CAMPOS_DATOS)
         with self._sesion() as conn:
             conn.execute(
-                f"UPDATE registros SET {asignaciones}, texto_original = ? WHERE id = ?",
-                (*(getattr(registro, c) for c in CAMPOS_DATOS), registro.texto_original, registro.id),
+                f"UPDATE registros SET {asignaciones}, fecha_hora = ?, texto_original = ? WHERE id = ?",
+                (*(getattr(registro, c) for c in CAMPOS_DATOS), registro.fecha_hora.strftime(FORMATO_FECHA),
+                 registro.texto_original, registro.id),
             )
             conn.execute("DELETE FROM lecturas_tendencia WHERE registro_id = ?", (registro.id,))
             self._guardar_tendencia(conn, registro)
@@ -164,6 +173,7 @@ class Repositorio:
             usuario_id=fila["usuario_id"],
             usuario_alias=fila["usuario_alias"],
             fecha_hora=datetime.strptime(fila["fecha_hora"], FORMATO_FECHA),
+            fecha_hora_registro=datetime.strptime(fila["fecha_hora_registro"], FORMATO_FECHA),
             texto_original=fila["texto_original"],
             estado=Estado(fila["estado"]),
             tendencia=tendencia,

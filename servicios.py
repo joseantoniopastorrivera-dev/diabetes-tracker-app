@@ -19,6 +19,28 @@ def a_hora_local(momento: datetime) -> datetime:
     return momento.astimezone(ZONA_HORARIA).replace(tzinfo=None)
 
 
+# Margen para relojes que no coinciden (el del sensor, el del móvil y el de Telegram).
+TOLERANCIA = timedelta(minutes=5)
+
+
+def hora_del_suceso(texto: str | None, momento: datetime) -> datetime | None:
+    """Convierte la hora que dio la IA ("YYYY-MM-DD HH:MM") en la hora del suceso.
+
+    `momento` es la hora del mensaje, ya en hora de España. Devuelve None si la IA no
+    dio hora o dio una imposible: quien llama decide qué hora usar entonces.
+    Una hora posterior al mensaje es del día anterior: una captura de las 23:50 enviada a las 00:10.
+    """
+    try:
+        suceso = datetime.strptime(texto or "", "%Y-%m-%d %H:%M")
+    except ValueError:
+        return None
+    if suceso > momento + TOLERANCIA:
+        suceso -= timedelta(days=1)
+    if suceso > momento + TOLERANCIA:
+        return None                    # ni siquiera ayer tiene sentido: la IA se equivocó
+    return min(suceso, momento)        # dentro del margen: la hora del mensaje
+
+
 def aplicar_datos(registro: Registro, datos: DatosExtraidos) -> None:
     """Copia lo que devolvió la IA al registro (pydantic -> dataclass del dominio)."""
     registro.glucosa = datos.glucosa
@@ -40,6 +62,7 @@ def datos_de(registro: Registro) -> DatosExtraidos:
         insulina_basal=registro.insulina_basal, hidratos_hc=registro.hidratos_hc,
         comida=registro.comida, ejercicio=registro.ejercicio, hipoglucemia=registro.hipoglucemia,
         sintomas=registro.sintomas, notas=registro.notas,
+        fecha_hora_suceso=f"{registro.fecha_hora:%Y-%m-%d %H:%M}",   # para que la IA la conserve
         tendencia_grafica=[LecturaIA(hora=l.hora, glucosa=l.glucosa) for l in registro.tendencia] or None,
     )
 
@@ -52,9 +75,11 @@ class ServicioRegistros:
     async def analizar(self, usuario_id: int, alias: str | None, entrada: Entrada) -> Registro:
         """Extrae los datos y los guarda como PENDIENTES. Si no hay nada útil, no guarda (id = None)."""
         datos = await self.extractor.extraer(entrada)
+        momento = a_hora_local(entrada.momento)
         registro = Registro(
             usuario_id=usuario_id, usuario_alias=alias,
-            fecha_hora=a_hora_local(entrada.momento),
+            fecha_hora=hora_del_suceso(datos.fecha_hora_suceso, momento) or momento,
+            fecha_hora_registro=momento,
             texto_original=entrada.texto or descripcion_adjuntos(entrada),
         )
         aplicar_datos(registro, datos)
@@ -68,6 +93,8 @@ class ServicioRegistros:
         entrada.corrige_a = datos_de(registro)
         datos = await self.extractor.extraer(entrada)
         aplicar_datos(registro, datos)
+        # Si la IA no devuelve una hora válida, se queda la que tenía: corregir la dosis no cambia la hora.
+        registro.fecha_hora = hora_del_suceso(datos.fecha_hora_suceso, a_hora_local(entrada.momento)) or registro.fecha_hora
         # Guardamos también la corrección: si la IA se equivoca, queda rastro de qué se dijo.
         registro.texto_original += f"\n[corrección] {entrada.texto or descripcion_adjuntos(entrada)}"
         self.repo.actualizar_datos(registro)

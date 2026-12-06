@@ -68,3 +68,8 @@ Cada decisión importante, con su motivo. Es el "registro de decisiones" que pro
 
 **Decisión:** los logs solo registran IDs y tipos de error. `httpx` se sube a WARNING.
 **Motivo:** `httpx` registra en INFO cada URL de la API de Telegram, y esa URL incluye el token del bot.
+
+## D15 · Hora del suceso y hora del mensaje (v2, fase 1, diciembre de 2026)
+
+**Decisión:** `fecha_hora` es la hora en que ocurrió lo registrado («anoche a las 11», la hora de una captura) y `fecha_hora_registro` la hora del mensaje (migración 3). La IA da la hora en `fecha_hora_suceso` y `servicios.hora_del_suceso` la valida: sin hora, ilegible o en el futuro, se usa la del mensaje; una hora posterior al mensaje es del día anterior.
+**Motivo:** en la prueba del 06-12-2026 el resumen enseñaba 11:36 y se guardaba 12:06, porque la IA no tenía dónde poner la hora y siempre se usaba la del mensaje. La usuaria pidió separar las dos horas.

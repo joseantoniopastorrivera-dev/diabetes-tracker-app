@@ -13,6 +13,9 @@ def numero(valor: float | int) -> str:
 def texto_registro(registro: Registro, avisos: list[str] | None = None) -> str:
     """Resumen del registro. Solo muestra lo que tiene valor, para que se lea de un vistazo."""
     lineas = [f"🕒 <b>{registro.fecha_hora:%d/%m %H:%M}</b>"]
+    registrado = registro.fecha_hora_registro
+    if registrado and abs(registrado - registro.fecha_hora) > timedelta(minutes=5):
+        lineas[0] += f" (apuntado el {registrado:%d/%m %H:%M})"
     if registro.glucosa is not None:
         lineas.append(f"🩸 Glucosa: <b>{registro.glucosa}</b> mg/dL")
     if registro.insulina_rapida is not None:
