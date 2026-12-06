@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
 
 ZONA_HORARIA = ZoneInfo("Europe/Madrid")
-MODELO_POR_DEFECTO = "gemini-3.8-flash"
+MODELO_POR_DEFECTO = "gemini-3.5-flash-lite"   # ver D14 en docs/decisiones.md
 
 
 @dataclass(frozen=True)
