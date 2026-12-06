@@ -44,3 +44,15 @@ def test_muestra_la_hora_del_mensaje_solo_si_es_distinta():
 
     r.fecha_hora = r.fecha_hora_registro
     assert "apuntado" not in texto_registro(r)
+
+
+def test_singular_con_un_solo_registro():
+    from modelos import Resumen
+    from presentacion import texto_dia, texto_semana
+
+    r = Registro(usuario_id=1, fecha_hora=datetime(2026, 11, 5, 14, 30), texto_original="x", glucosa=120)
+    dia = Resumen(datetime(2026, 11, 5), datetime(2026, 11, 6), [r])
+    semana = Resumen(datetime(2026, 10, 30), datetime(2026, 11, 6), [r])
+    assert "· 1 registro\n" in texto_dia(dia)
+    assert "1 lectura)" in texto_dia(dia)
+    assert "1 registro en 1 día\n" in texto_semana(semana)
