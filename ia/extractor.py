@@ -22,11 +22,13 @@ class DatosExtraidos(BaseModel):
     insulina_rapida: float | None = Field(None, description="Unidades de insulina rápida o de corrección")
     insulina_basal: float | None = Field(None, description="Unidades de insulina lenta o basal")
     hidratos_hc: int | None = Field(None, description="Gramos de hidratos de carbono, solo si se mencionan o se pueden leer")
-    comida: str | None = Field(None, description="Alimentos con la hora de cada ingesta en HH:MM")
+    comida: str | None = Field(None, description="Alimentos ingeridos, sin la hora")
     ejercicio: str | None = Field(None, description="Actividad física descrita")
     hipoglucemia: str | None = Field(None, description="Hora HH:MM de la bajada, si se indica")
     sintomas: str | None = Field(None, description="Síntomas mencionados (mareo, temblores...)")
     notas: str | None = Field(None, description="Contexto relevante: estrés, sueño, ciclo menstrual...")
+    fecha_hora_suceso: str | None = Field(
+        None, description="Cuándo ocurrió lo registrado, formato YYYY-MM-DD HH:MM, solo si el mensaje o la captura lo indican")
 
 
 @dataclass
