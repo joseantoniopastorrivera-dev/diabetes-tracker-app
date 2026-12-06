@@ -154,11 +154,12 @@ async def recibir_mensaje(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         return
 
     if registro.id is None:
-        await mensaje.reply_text("No he encontrado datos que apuntar en ese mensaje. 🤔")
+        lineas = ["No he encontrado datos que apuntar en ese mensaje. 🤔"] + [f"❗ Revisa: {a}" for a in registro.avisos]
+        await mensaje.reply_text("\n".join(lineas))
         return
 
     await mensaje.reply_text(
-        texto_registro(registro, avisos_de_rango(registro)) + "\n\n¿Lo guardo?",
+        texto_registro(registro, avisos_de_rango(registro) + registro.avisos) + "\n\n¿Lo guardo?",
         parse_mode=ParseMode.HTML,
         reply_markup=teclado(registro.id),
     )

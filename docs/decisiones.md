@@ -78,3 +78,8 @@ Cada decisión importante, con su motivo. Es el "registro de decisiones" que pro
 
 **Decisión:** `fecha_hora` es la hora en que ocurrió lo registrado («anoche a las 11», la hora de una captura) y `fecha_hora_registro` la hora del mensaje (migración 3). La IA da la hora en `fecha_hora_suceso` y `servicios.hora_del_suceso` la valida: sin hora, ilegible o en el futuro, se usa la del mensaje; una hora posterior al mensaje es del día anterior.
 **Motivo:** en la prueba del 06-12-2026 el resumen enseñaba 11:36 y se guardaba 12:06, porque la IA no tenía dónde poner la hora y siempre se usaba la del mensaje. La usuaria pidió separar las dos horas.
+
+## D16 · Números sueltos y varias glucosas: avisar, no adivinar
+
+**Decisión:** la IA pone en `numeros_sin_identificar` los números que no sabe asignar y en `otras_glucosas` las glucosas que siguen a la primera. Federico guarda la primera glucosa y avisa del resto antes de confirmar («No sé qué es: 3», «He visto otra glucosa (185)»). Los avisos no se guardan en la BD: el mensaje original queda en `texto_original`. Guardar varios registros por mensaje queda para la fase 2.
+**Motivo:** en la prueba del 06-12-2026, «140 3 lentejas» perdió las 3 unidades de rápida sin avisar (E10) y «110 y dos horas después 185» no guardó ninguna glucosa (E02). Suponer que un número suelto es insulina sería inferir un dato terapéutico (MDR): la usuaria decide qué es al corregirlo.

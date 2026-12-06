@@ -29,6 +29,9 @@ class DatosExtraidos(BaseModel):
     notas: str | None = Field(None, description="Contexto relevante: estrés, sueño, ciclo menstrual...")
     fecha_hora_suceso: str | None = Field(
         None, description="Cuándo ocurrió lo registrado, formato YYYY-MM-DD HH:MM, solo si el mensaje o la captura lo indican")
+    otras_glucosas: list[int] | None = Field(None, description="Glucosas del mensaje además de la primera, en orden")
+    numeros_sin_identificar: list[float] | None = Field(
+        None, description="Números del mensaje que no sabes a qué dato corresponden, tal cual aparecen")
 
 
 @dataclass
