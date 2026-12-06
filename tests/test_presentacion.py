@@ -35,3 +35,12 @@ def test_textos_de_resumen():
     semana = Resumen(datetime(2026, 10, 30), datetime(2026, 11, 6), [])
     assert "(30/10 - 05/11)" in texto_semana(semana)
     assert "No hay registros" in texto_semana(semana)
+
+
+def test_muestra_la_hora_del_mensaje_solo_si_es_distinta():
+    r = Registro(usuario_id=1, fecha_hora=datetime(2026, 12, 6, 11, 36), texto_original="x", glucosa=140,
+                 fecha_hora_registro=datetime(2026, 12, 6, 12, 6))
+    assert "06/12 11:36</b> (apuntado el 06/12 12:06)" in texto_registro(r)
+
+    r.fecha_hora = r.fecha_hora_registro
+    assert "apuntado" not in texto_registro(r)
