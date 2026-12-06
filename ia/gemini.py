@@ -1,4 +1,5 @@
 """Implementación del Extractor con Google Gemini (SDK google-genai)."""
+import asyncio
 import logging
 
 from google import genai
@@ -27,9 +28,10 @@ Reglas:
 
 
 class GeminiExtractor:
-    def __init__(self, api_key: str, modelo: str):
+    def __init__(self, api_key: str, modelo: str, timeout: float = 20):
         self._cliente = genai.Client(api_key=api_key)
         self._modelo = modelo
+        self._timeout = timeout   # segundos: si Google no contesta, la usuaria no se queda esperando
         self._config = types.GenerateContentConfig(
             system_instruction=INSTRUCCIONES,
             response_mime_type="application/json",
@@ -47,10 +49,12 @@ class GeminiExtractor:
 
         try:
             # client.aio = versión asíncrona: el bot sigue atendiendo mientras Gemini responde
-            respuesta = await self._cliente.aio.models.generate_content(
-                model=self._modelo, contents=partes, config=self._config,
+            # wait_for cancela la llamada y lanza TimeoutError si pasa el límite
+            respuesta = await asyncio.wait_for(
+                self._cliente.aio.models.generate_content(model=self._modelo, contents=partes, config=self._config),
+                timeout=self._timeout,
             )
-        except Exception as e:  # red, cuota, clave inválida... (no se loguea el contenido del mensaje)
+        except Exception as e:  # red, cuota, clave inválida, tiempo agotado... (no se loguea el contenido del mensaje)
             log.error("Error llamando a Gemini: %s", type(e).__name__)
             raise ErrorExtraccion("No se pudo contactar con la IA") from e
 
