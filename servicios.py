@@ -53,6 +53,19 @@ def aplicar_datos(registro: Registro, datos: DatosExtraidos) -> None:
     registro.sintomas = datos.sintomas
     registro.notas = datos.notas
     registro.tendencia = [LecturaTendencia(l.hora, l.glucosa) for l in (datos.tendencia_grafica or [])]
+    registro.avisos = avisos_de_extraccion(datos)
+
+
+def avisos_de_extraccion(datos: DatosExtraidos) -> list[str]:
+    """Avisa de lo que no se apunta, para que nunca se pierda un dato sin que la usuaria lo sepa."""
+    avisos = []
+    if datos.otras_glucosas:
+        glucosas = ", ".join(str(g) for g in datos.otras_glucosas)
+        avisos.append(f"he visto otra glucosa ({glucosas}). Solo apunto la primera: mándame la otra aparte, con su hora")
+    if datos.numeros_sin_identificar:
+        numeros = ", ".join(f"{n:g}".replace(".", ",") for n in datos.numeros_sin_identificar)
+        avisos.append(f"no sé qué es: {numeros}. Si es un dato, corrígelo y dime qué es")
+    return avisos
 
 
 def datos_de(registro: Registro) -> DatosExtraidos:

@@ -179,3 +179,39 @@ async def test_corregir_conserva_la_hora_si_la_ia_no_la_devuelve(repo):
     await s.corregir(USUARIA, r.id, Entrada(momento=una_hora_despues, texto="eran 130"))
 
     assert repo.obtener(r.id).fecha_hora == datetime(2026, 11, 5, 10, 0)
+
+
+# ---------- Números sueltos y varias glucosas ----------
+
+async def test_un_numero_sin_identificar_se_avisa_sin_adivinar(repo):
+    s = servicio(repo, glucosa=140, comida="lentejas", numeros_sin_identificar=[3.0])
+    r = await s.analizar(USUARIA, None, Entrada(momento=MOMENTO_UTC, texto="140 3 lentejas"))
+
+    assert r.insulina_rapida is None                       # no supone que el 3 sea insulina
+    assert r.avisos == ["no sé qué es: 3. Si es un dato, corrígelo y dime qué es"]
+
+
+async def test_con_dos_glucosas_guarda_la_primera_y_avisa_de_la_otra(repo):
+    s = servicio(repo, glucosa=110, otras_glucosas=[185])
+    r = await s.analizar(USUARIA, None, Entrada(momento=MOMENTO_UTC, texto="antes de comer 110 y dos horas después 185"))
+
+    assert repo.obtener(r.id).glucosa == 110
+    assert "otra glucosa (185)" in r.avisos[0]
+
+
+async def test_un_numero_suelto_solo_no_se_guarda_pero_se_avisa(repo):
+    s = servicio(repo, numeros_sin_identificar=[3.0])
+    r = await s.analizar(USUARIA, None, Entrada(momento=MOMENTO_UTC, texto="3"))
+
+    assert r.id is None
+    assert "no sé qué es: 3" in r.avisos[0]
+
+
+async def test_el_aviso_desaparece_cuando_la_correccion_lo_resuelve(repo):
+    s = servicio(repo, glucosa=140, numeros_sin_identificar=[3.0])
+    r = await s.analizar(USUARIA, None, Entrada(momento=MOMENTO_UTC, texto="140 3"))
+
+    s.extractor.respuesta = DatosExtraidos(glucosa=140, insulina_rapida=3.0)
+    corregido = await s.corregir(USUARIA, r.id, Entrada(momento=MOMENTO_UTC, texto="el 3 es de rápida"))
+    assert corregido.avisos == []
+    assert repo.obtener(r.id).insulina_rapida == 3.0

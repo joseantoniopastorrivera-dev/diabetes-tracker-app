@@ -37,6 +37,8 @@ class Registro:
     tendencia: list[LecturaTendencia] = field(default_factory=list)
     estado: Estado = Estado.PENDIENTE
     id: int | None = None
+    # Lo que la IA vio y no pudo apuntar. No se guarda en la BD: solo se enseña antes de confirmar.
+    avisos: list[str] = field(default_factory=list)
 
     def esta_vacio(self) -> bool:
         """True si la IA no encontró ningún dato útil en el mensaje."""
