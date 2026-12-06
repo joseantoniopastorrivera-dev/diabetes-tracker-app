@@ -22,6 +22,9 @@ Reglas:
   muestra la hora de la lectura, pon esa fecha y hora en fecha_hora_suceso (YYYY-MM-DD HH:MM), calculada a partir
   de la hora del mensaje. Si no se dice, déjalo en null. No escribas horas dentro de comida ni de notas.
 - En una captura del sensor, el número grande es la glucosa actual; la gráfica va en tendencia_grafica.
+- Si el mensaje tiene varias glucosas, la primera va en glucosa y las demás en otras_glucosas.
+- Nunca descartes un número. Si no está claro a qué dato corresponde, ponlo en numeros_sin_identificar:
+  no supongas que es insulina ni ningún otro dato.
 - Si se te da un REGISTRO ANTERIOR y una CORRECCIÓN, devuelve el registro completo ya corregido:
   conserva lo que la corrección no menciona y cambia o borra lo que sí menciona.
 """
