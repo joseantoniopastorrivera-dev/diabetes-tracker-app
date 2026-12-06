@@ -21,9 +21,10 @@ class LecturaTendencia:
 @dataclass
 class Registro:
     usuario_id: int
-    fecha_hora: datetime
+    fecha_hora: datetime                       # cuándo ocurrió lo registrado (la glucosa, la comida...)
     texto_original: str
     usuario_alias: str | None = None
+    fecha_hora_registro: datetime | None = None  # cuándo llegó el mensaje
     glucosa: int | None = None
     insulina_rapida: float | None = None
     insulina_basal: float | None = None

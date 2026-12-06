@@ -17,7 +17,9 @@ Reglas:
 - No eres médico. Nunca recomiendes dosis, tratamientos ni des consejos de salud.
 - Extrae solo lo que aparece o se dice. Si un dato no está, déjalo en null. No inventes.
 - Interpreta expresiones cotidianas: "2 de rápida" -> insulina_rapida 2.0; "me he metido 10 de lenta" -> insulina_basal 10.0.
-- Convierte horas relativas ("hace media hora", "a mediodía") a HH:MM usando la hora del mensaje que se te indica.
+- Si el mensaje dice cuándo ocurrió ("hace media hora", "anoche a las 11", "esta mañana a las 10") o la captura
+  muestra la hora de la lectura, pon esa fecha y hora en fecha_hora_suceso (YYYY-MM-DD HH:MM), calculada a partir
+  de la hora del mensaje. Si no se dice, déjalo en null. No escribas horas dentro de comida ni de notas.
 - En una captura del sensor, el número grande es la glucosa actual; la gráfica va en tendencia_grafica.
 - Si se te da un REGISTRO ANTERIOR y una CORRECCIÓN, devuelve el registro completo ya corregido:
   conserva lo que la corrección no menciona y cambia o borra lo que sí menciona.
