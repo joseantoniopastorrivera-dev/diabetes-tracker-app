@@ -10,6 +10,11 @@ def numero(valor: float | int) -> str:
     return f"{valor:g}".replace(".", ",")
 
 
+def cuantos(n: int, singular: str, plural: str) -> str:
+    """1 -> "1 día", 3 -> "3 días"."""
+    return f"{n} {singular if n == 1 else plural}"
+
+
 def texto_registro(registro: Registro, avisos: list[str] | None = None) -> str:
     """Resumen del registro. Solo muestra lo que tiene valor, para que se lea de un vistazo."""
     lineas = [f"🕒 <b>{registro.fecha_hora:%d/%m %H:%M}</b>"]
@@ -65,7 +70,7 @@ def _totales(resumen: Resumen) -> list[str]:
     ]
     if resumen.media_glucosa is not None:
         lineas.append(f"🩸 Glucosa media: <b>{resumen.media_glucosa:.0f}</b> mg/dL "
-                      f"(mín. {min(resumen.glucosas)}, máx. {max(resumen.glucosas)}, {len(resumen.glucosas)} lecturas)")
+                      f"(mín. {min(resumen.glucosas)}, máx. {max(resumen.glucosas)}, {cuantos(len(resumen.glucosas), 'lectura', 'lecturas')})")
         lineas.append(f"🎯 En rango 70-180: <b>{resumen.tiempo_en_rango:.0f} %</b> de las lecturas")
     lineas.append(f"⚠️ Hipoglucemias: <b>{resumen.hipoglucemias}</b>")
     return lineas
@@ -74,7 +79,7 @@ def _totales(resumen: Resumen) -> list[str]:
 def texto_dia(resumen: Resumen) -> str:
     if not resumen.registros:
         return f"📅 <b>{resumen.desde:%d/%m}</b>\nTodavía no hay registros guardados ese día."
-    lineas = [f"📅 <b>{resumen.desde:%d/%m}</b> · {len(resumen.registros)} registros", ""]
+    lineas = [f"📅 <b>{resumen.desde:%d/%m}</b> · {cuantos(len(resumen.registros), 'registro', 'registros')}", ""]
     lineas += [_linea_corta(r) for r in resumen.registros]
     return "\n".join(lineas + [""] + _totales(resumen))
 
@@ -83,7 +88,8 @@ def texto_semana(resumen: Resumen) -> str:
     cabecera = f"📊 <b>Últimos 7 días</b> ({resumen.desde:%d/%m} - {resumen.hasta - timedelta(days=1):%d/%m})"
     if not resumen.registros:
         return cabecera + "\nNo hay registros guardados en estos días."
-    lineas = [cabecera, f"{len(resumen.registros)} registros en {resumen.dias_con_registro} días", ""]
+    lineas = [cabecera, f"{cuantos(len(resumen.registros), 'registro', 'registros')} en "
+                        f"{cuantos(resumen.dias_con_registro, 'día', 'días')}", ""]
     lineas += _totales(resumen)
     lineas += ["", "<i>Datos descriptivos de tus registros. No sustituyen el criterio de tu equipo médico.</i>"]
     return "\n".join(lineas)
