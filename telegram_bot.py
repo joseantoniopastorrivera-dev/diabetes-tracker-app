@@ -164,6 +164,13 @@ async def recibir_mensaje(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     )
 
 
+async def no_entendido(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Stickers, archivos, ubicaciones...: se responde siempre, para que nunca parezca que no ha llegado."""
+    await update.effective_message.reply_text(
+        "Solo entiendo texto, notas de voz y fotos. Si es una captura, mándala como foto, no como archivo."
+    )
+
+
 # ---------- Botones ----------
 
 async def pulsar_boton(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -218,6 +225,8 @@ def crear_aplicacion(config: Config, servicio: ServicioRegistros) -> Application
     app.add_handler(CommandHandler("semana", cmd_semana))
     app.add_handler(CommandHandler("deshacer", cmd_deshacer))
     app.add_handler(MessageHandler((filters.TEXT | filters.PHOTO | filters.VOICE) & ~filters.COMMAND, recibir_mensaje))
+    # Va después: en un mismo grupo solo responde el primer handler que acepta el mensaje.
+    app.add_handler(MessageHandler(~filters.COMMAND, no_entendido))
     app.add_handler(CallbackQueryHandler(pulsar_boton))
     app.add_error_handler(registrar_error)
     return app
