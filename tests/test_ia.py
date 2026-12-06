@@ -1,9 +1,13 @@
 """Pruebas de la capa de IA que no llaman a la API (no gastan cuota)."""
+import asyncio
 from datetime import datetime
+from types import SimpleNamespace
+
+import pytest
 
 from config import ZONA_HORARIA
-from ia.extractor import DatosExtraidos, Entrada
-from ia.gemini import construir_prompt
+from ia.extractor import DatosExtraidos, Entrada, ErrorExtraccion
+from ia.gemini import GeminiExtractor, construir_prompt
 
 MOMENTO = datetime(2026, 11, 5, 14, 7, tzinfo=ZONA_HORARIA)
 
@@ -27,3 +31,13 @@ def test_esquema_acepta_respuesta_parcial():
     assert datos.glucosa == 95
     assert datos.insulina_rapida is None
     assert datos.tendencia_grafica[0].glucosa == 110
+
+
+async def test_si_gemini_no_contesta_a_tiempo_lanza_error_de_extraccion():
+    async def no_contesta(**_):
+        await asyncio.sleep(10)
+
+    extractor = GeminiExtractor(api_key="clave-falsa", modelo="modelo-falso", timeout=0.05)
+    extractor._cliente = SimpleNamespace(aio=SimpleNamespace(models=SimpleNamespace(generate_content=no_contesta)))
+    with pytest.raises(ErrorExtraccion):
+        await extractor.extraer(Entrada(momento=MOMENTO, texto="120"))
