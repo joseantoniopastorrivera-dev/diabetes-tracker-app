@@ -95,3 +95,31 @@ def test_ultimo_por_estado(repo):
     repo.guardar(segundo)
     assert repo.ultimo(1, Estado.PENDIENTE).id == segundo.id
     assert repo.ultimo(1, Estado.CONFIRMADO) is None
+
+
+def test_migracion_3_copia_la_hora_del_mensaje_en_los_registros_anteriores(tmp_path):
+    ruta = tmp_path / "v2.db"
+    repo = Repositorio(str(ruta))
+    with sqlite3.connect(ruta) as conn:  # BD en la versión 2, con un registro ya guardado
+        for sentencias in MIGRACIONES[:2]:
+            for sql in sentencias:
+                conn.execute(sql)
+        conn.execute("PRAGMA user_version = 2")
+        conn.execute("INSERT INTO registros (fecha_hora, usuario_id, texto_original, glucosa)"
+                     " VALUES ('2026-12-06 12:06:00', 7, '140', 140)")
+    conn.close()
+
+    repo.migrar()
+    antiguo = repo.obtener(1)
+    assert antiguo.fecha_hora_registro == antiguo.fecha_hora == datetime(2026, 12, 6, 12, 6)
+
+
+def test_actualizar_datos_cambia_la_hora_del_suceso(repo):
+    r = registro_de_prueba()
+    repo.guardar(r)
+    r.fecha_hora = datetime(2026, 11, 5, 11, 0)
+    repo.actualizar_datos(r)
+
+    leido = repo.obtener(r.id)
+    assert leido.fecha_hora == datetime(2026, 11, 5, 11, 0)
+    assert leido.fecha_hora_registro == datetime(2026, 11, 5, 14, 30)   # la del mensaje no cambia
