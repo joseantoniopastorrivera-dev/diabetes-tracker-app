@@ -191,7 +191,7 @@ async def pulsar_boton(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             await query.edit_message_reply_markup(None)           # quita los botones del mensaje viejo
             await query.message.reply_text(
                 "✏️ Dime qué cambio (texto, voz o foto). Por ejemplo: «eran 3 de rápida».\n"
-                "Si al final está bien, escribe /cancelar."
+                "Si no quieres cambiar nada, escribe /cancelar."
             )
         else:
             await query.answer()
