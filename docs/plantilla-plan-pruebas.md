@@ -94,12 +94,12 @@ En el `.env`, de forma temporal: `DB_PATH=pruebas_usuaria.db`. Arrancar y compro
 
 ## 7. Preguntas a la usuaria experta (5 minutos al final)
 
-Valora del 1 (nada) al 5 (mucho):
+Valora del 1 (nada satisfecha) al 10 (muy satisfecha). Todas las preguntas van en positivo, para que un 10 sea siempre lo mejor: «¿Confirmar con ✅ te resulta cómodo?», nunca «¿te resulta pesado?».
 
-| Pregunta | 1 | 2 | 3 | 4 | 5 |
-| --- | --- | --- | --- | --- | --- |
+| Pregunta | Nota (1-10) |
+| --- | --- |
 
-{3-5 preguntas sobre las funciones nuevas de la fase, más: "¿Lo usarías todos los días?"}
+{3-5 preguntas en positivo sobre las funciones nuevas de la fase, más: "¿Lo usarías todos los días?"}
 
 ¿Qué echas en falta? ______________________________________________________________
 
