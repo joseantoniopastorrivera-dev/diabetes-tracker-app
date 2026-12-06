@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock
 import pytest
 from telegram.ext import ApplicationHandlerStop
 
-from telegram_bot import solo_permitidos
+from telegram_bot import no_entendido, solo_permitidos
 
 
 def actualizacion(usuario_id: int):
@@ -27,3 +27,9 @@ async def test_usuario_desconocido_se_bloquea():
     with pytest.raises(ApplicationHandlerStop):
         await solo_permitidos(update, context)
     mensaje.reply_text.assert_awaited_once_with("🔒 Este bot es privado.")
+
+
+async def test_un_sticker_recibe_respuesta():
+    update, context, mensaje = actualizacion(1)
+    await no_entendido(update, context)
+    assert "mándala como foto" in mensaje.reply_text.await_args.args[0]
