@@ -69,6 +69,11 @@ Cada decisión importante, con su motivo. Es el "registro de decisiones" que pro
 **Decisión:** los logs solo registran IDs y tipos de error. `httpx` se sube a WARNING.
 **Motivo:** `httpx` registra en INFO cada URL de la API de Telegram, y esa URL incluye el token del bot.
 
+## D14 · Modelo por defecto: `gemini-3.5-flash-lite` (diciembre de 2026)
+
+**Decisión:** `MODELO_POR_DEFECTO` pasa de `gemini-3.8-flash` a `gemini-3.5-flash-lite`. Se puede cambiar con `GEMINI_MODEL` en el `.env`.
+**Motivo:** en la prueba del 06-12-2026, `gemini-3.8-flash` devolvía 503 por saturación. `gemini-3.5-flash-lite` leyó bien las capturas y las notas de voz y respondió en unos 3 s, por debajo del objetivo de 5 s.
+
 ## D15 · Hora del suceso y hora del mensaje (v2, fase 1, diciembre de 2026)
 
 **Decisión:** `fecha_hora` es la hora en que ocurrió lo registrado («anoche a las 11», la hora de una captura) y `fecha_hora_registro` la hora del mensaje (migración 3). La IA da la hora en `fecha_hora_suceso` y `servicios.hora_del_suceso` la valida: sin hora, ilegible o en el futuro, se usa la del mensaje; una hora posterior al mensaje es del día anterior.
