@@ -20,7 +20,13 @@ class Config:
 
 def _leer_ids(valor: str) -> frozenset[int]:
     """Convierte "123, 456" en {123, 456}. Ignora huecos vacíos."""
-    return frozenset(int(trozo) for trozo in valor.split(",") if trozo.strip())
+    try:
+        return frozenset(int(trozo) for trozo in valor.split(",") if trozo.strip())
+    except ValueError:
+        raise RuntimeError(
+            "ALLOWED_USER_IDS solo puede tener IDs numéricos de Telegram separados por comas, "
+            "por ejemplo: ALLOWED_USER_IDS=123456789,987654321"
+        ) from None   # from None: sin el traceback del int(), que no ayuda a arreglar el .env
 
 
 def cargar_config() -> Config:
