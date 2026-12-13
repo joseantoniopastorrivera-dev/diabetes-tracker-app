@@ -26,10 +26,27 @@ Federico is a Telegram bot. It uses Google Gemini's multimodal AI to extract the
 | Multimodal logging | Accepts text, voice notes and sensor screenshots. |
 | Mandatory confirmation | Shows what it understood with three buttons: save, correct or discard. A correction can be spoken naturally, for example "eran 3 de rápida" ("it was 3 units of rapid insulin"). |
 | Stored data | Glucose, rapid and basal insulin, carbohydrates, meals with times, exercise, hypoglycaemia, symptoms, notes and the sensor graph points. |
+| Event time | Saves the time the reading or meal happened, taken from the message or the sensor screenshot. A time later than the message belongs to the previous day. |
 | Doubtful readings | Asks you to check any implausible value, such as 900 mg/dL. |
+| Nothing lost silently | Warns about a second glucose reading, which you must send apart, and about numbers it cannot identify. |
 | Descriptive summaries | `/hoy` and `/semana` report totals, mean glucose, time in range (70-180) and hypoglycaemia events. |
 | Undo | `/deshacer` cancels the last saved record without deleting it. |
 | Privacy | Answers only the Telegram IDs on the allow list. |
+| Unsupported input | Replies to stickers, files and other messages it cannot read, so nothing seems lost. |
+
+<details>
+<summary><b>Commands</b></summary>
+
+| Command | What it does |
+| --- | --- |
+| `/start` | Shows the welcome message. |
+| `/ayuda` | Explains how to log and lists the commands. |
+| `/hoy` | Lists today's records and totals. |
+| `/semana` | Summarises the last 7 days. |
+| `/deshacer` | Cancels the last saved record. |
+| `/cancelar` | Leaves a correction and keeps the record as it was. |
+
+</details>
 
 ---
 
@@ -51,6 +68,10 @@ Federico is a Telegram bot. It uses Google Gemini's multimodal AI to extract the
 | [`docs/modelo-de-negocio.md`](docs/modelo-de-negocio.md) | Lean Canvas, pricing, margin and break-even point |
 | [`docs/hoja-de-ruta.md`](docs/hoja-de-ruta.md) | Phases and the status of each one |
 | [`docs/decisiones.md`](docs/decisiones.md) | The reasons behind each decision |
+| [`docs/plan-pruebas-fase1.md`](docs/plan-pruebas-fase1.md) | The 21 tests of phase 1 with the expert user |
+| [`docs/guion-prueba-usuaria.md`](docs/guion-prueba-usuaria.md) | Quick script for the session with the expert user |
+| [`docs/plantilla-plan-pruebas.md`](docs/plantilla-plan-pruebas.md) | Template for the test plans of later phases |
+| [`docs/informes-pruebas/`](docs/informes-pruebas/) | Anonymised reports of each test session |
 
 The full business plan (market, competition and marketing) was written as the entrepreneurship project for IPE II: [project report](https://github.com/joseantoniopastorrivera-dev/personal-employability-pathway-ii/tree/main/el-emprendimiento-y-la-idea).
 
@@ -70,7 +91,16 @@ The full business plan (market, competition and marketing) was written as the en
    pip install -r requirements.txt
    ```
 
-2. Copy `.env.example` to `.env` and fill it in. `ALLOWED_USER_IDS` is required: without it the bot refuses to start. To find your ID, message @userinfobot. When someone without access writes to the bot, the log records their ID as "Acceso denegado".
+2. Copy `.env.example` to `.env` and fill it in. The bot refuses to start without the required variables. To find your Telegram ID, message @userinfobot. When someone without access writes to the bot, the log records their ID as "Acceso denegado".
+
+   | Variable | Required | Purpose |
+   | --- | --- | --- |
+   | `TELEGRAM_BOT_TOKEN` | Yes | Bot token from BotFather |
+   | `GEMINI_API_KEY` | Yes | Google Gemini API key |
+   | `ALLOWED_USER_IDS` | Yes | Comma-separated Telegram IDs allowed to use the bot |
+   | `GEMINI_MODEL` | No | Gemini model; defaults to `gemini-3.5-flash-lite` |
+   | `DB_PATH` | No | SQLite file; defaults to `diabetes_tracker.db`. Point it at another file to test with made-up data. |
+
 3. Start the bot:
 
    ```bash
@@ -85,7 +115,7 @@ Run the tests with:
 python -m pytest
 ```
 
-The tests need no network or API: they use a fake extractor.
+The tests need no network or API: they use a fake extractor. The only CI workflow runs markdownlint on every Markdown file; run pytest locally before each change.
 
 ---
 
@@ -108,12 +138,23 @@ diabetes-tracker-app/
 +-- presentacion.py     HTML formatting of the messages
 +-- telegram_bot.py     handlers, buttons, commands and allow list
 +-- tests/              pytest suite
-+-- docs/               product, business and decision records
++-- docs/               product, business, decisions, test plans and reports
++-- .github/            markdownlint workflow, PR and issue templates
 ```
 
 </details>
 
-| Layer | Technology |
+Each layer depends only on the ones above it:
+
+| Layer | Module | Principle |
+| --- | --- | --- |
+| Model | `modelos.py` | Plain records and descriptive summaries, with no I/O. |
+| Data | `datos/repositorio.py` | The only place with SQL; schema changes are new migrations, never edits. |
+| AI | `ia/` | Gemini sits behind the `Extractor` interface, so tests use a fake. |
+| Services | `servicios.py` | Holds the logic and knows nothing about Telegram. |
+| Channel | `telegram_bot.py` | Handles messages and buttons only; `bot.py` wires everything together. |
+
+| Area | Technology |
 | --- | --- |
 | Language | Python 3.13 |
 | Telegram | python-telegram-bot 22 |
