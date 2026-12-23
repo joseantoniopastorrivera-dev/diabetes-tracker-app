@@ -47,7 +47,7 @@ Cada decisión importante, con su motivo. Es el "registro de decisiones" que pro
 ## D9 · Resúmenes descriptivos
 
 **Decisión:** `/hoy` y `/semana` muestran totales, la media, el tiempo en rango 70-180 y el número de hipoglucemias. Sin interpretaciones ni recomendaciones.
-**Motivo:** el MDR, otra vez. Para la media y el tiempo en rango solo se usa la glucosa principal de cada registro, porque la gráfica de una captura repite ese valor y se contaría dos veces. Es aproximado: son lecturas sueltas, no el sensor continuo.
+**Motivo:** el MDR, igual que en D7. Para la media y el tiempo en rango solo se usa la glucosa principal de cada registro, porque la gráfica de una captura repite ese valor y se contaría dos veces. Es aproximado: son lecturas sueltas, no el sensor continuo.
 
 ## D10 · Hora de España explícita
 

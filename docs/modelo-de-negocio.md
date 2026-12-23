@@ -29,7 +29,7 @@ El problema que resuelve es la **fatiga del registro**: anotar cada día glucosa
 
 ## Qué implica para el desarrollo
 
-- **El coste de la IA manda.** Solo se llama a Gemini cuando hay un registro nuevo, con un modelo ligero; por eso el prompt pide una salida estructurada y corta (D6).
+- **El coste de la IA condiciona el diseño.** Solo se llama a Gemini cuando hay un registro nuevo, con un modelo ligero; por eso el prompt pide una salida estructurada y corta (D6).
 - **No depender de un proveedor.** La interfaz `Extractor` (D5) permite cambiar de IA si sube el precio.
 - **La propuesta de valor se mide.** El registro tiene que durar menos de 15 segundos (ver `docs/producto.md`), y es la primera métrica del piloto.
-- **Lo que se cobra es lo que diferencia:** informe para el endocrino, cuidadores, exportación y recordatorios. El registro nunca se cobra.
+- **Se cobran las funciones que diferencian a la app:** informe para el endocrino, cuidadores, exportación y recordatorios. El registro nunca se cobra.
