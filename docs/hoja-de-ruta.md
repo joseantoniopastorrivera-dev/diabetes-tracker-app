@@ -1,6 +1,6 @@
 # Hoja de ruta de Federico
 
-Fases de la versión 2, alineadas con el calendario de la memoria del proyecto emprendedor (apartado 1.4). Cada fase empieza con su **fase 0** (preparación: skill `preparar-fase`) y termina con su **plan de pruebas** con la usuaria experta (skill `plan-pruebas-fase`).
+Fases de la versión 2, alineadas con el calendario de la memoria del proyecto emprendedor (apartado 1.4). Cada fase empieza con su **fase 0** (preparación: skill `prepare-phase`) y termina con su **plan de pruebas** con la usuaria experta (skill `phase-test-plan`).
 
 Estados posibles: ⬜ pendiente · 🟡 en curso · ✅ hecha.
 
@@ -19,7 +19,8 @@ Rama `v2-fase1`, fusionada en `main` el 16-11-2026. Objetivo: cumplir lo que la 
 - ✅ Lista blanca, aviso de IA y aviso legal.
 - ✅ Tests y registro de decisiones.
 - ✅ Fusión en `main`, adelantada a la prueba para que el repositorio público muestre la v2.
-- ⬜ Prueba real con la usuaria experta (`docs/plan-pruebas-fase1.pdf` y `docs/guion-prueba-usuaria.pdf`). Hasta entonces la fase sigue en curso.
+- ✅ Prueba real con la usuaria experta, hecha el 06-12-2026: 20 de 21 superadas (`docs/informes-pruebas/2026-12-06-v2-fase1.md`).
+- ⬜ Repetir con ella P06, P08, E02, E03, E05 y E10, ya con las correcciones. Hasta entonces la fase sigue en curso.
 
 ## Fase 2 · Piloto · ⬜ (1.er trimestre de 2027, de 5 a 10 usuarios)
 
