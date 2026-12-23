@@ -47,12 +47,12 @@ Cada decisión importante, con su motivo. Es el "registro de decisiones" que pro
 ## D9 · Resúmenes descriptivos
 
 **Decisión:** `/hoy` y `/semana` muestran totales, la media, el tiempo en rango 70-180 y el número de hipoglucemias. Sin interpretaciones ni recomendaciones.
-**Motivo:** el MDR, otra vez. Para la media y el tiempo en rango solo se usa la glucosa principal de cada registro, porque la gráfica de una captura repite ese valor y se contaría dos veces. Es aproximado: son lecturas sueltas, no el sensor continuo.
+**Motivo:** el MDR, igual que en D7. Para la media y el tiempo en rango solo se usa la glucosa principal de cada registro, porque la gráfica de una captura repite ese valor y se contaría dos veces. Es aproximado: son lecturas sueltas, no el sensor continuo.
 
 ## D10 · Hora de España explícita
 
 **Decisión:** la hora del mensaje viene de Telegram (UTC) y se convierte a `Europe/Madrid` con `zoneinfo`. En la BD se guarda la hora local sin zona, con el mismo formato que en la v1.
-**Motivo:** en la v1 se usaba la hora del PC e ignoraba la del mensaje. Si el bot se despliega en un servidor en UTC, todas las horas saldrían desplazadas.
+**Motivo:** en la v1 se usaba la hora del PC y se ignoraba la del mensaje. Si el bot se despliega en un servidor en UTC, todas las horas saldrían desplazadas.
 
 ## D11 · Lista blanca obligatoria
 

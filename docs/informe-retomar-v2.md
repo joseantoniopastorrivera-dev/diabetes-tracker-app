@@ -88,14 +88,14 @@ Ninguno de estos puntos bloquea la fase 1, pero conviene resolverlos antes o dur
 
 ---
 
-## 5. Normas del repo (vigentes a 26-11-2026)
+## 5. Normas del repo (vigentes a 23-12-2026)
 
 - **Pull requests siempre:** nunca se commitea directo en `main`. Se trabaja con una rama por cambio (nombre con guiones y sin barra), commits pequeños, `gh pr create --fill --base main`, tests y CI en verde, y `gh pr merge <n> --merge --delete-branch`. Commit, push y merge, solo cuando lo pidas.
-- **Commits en inglés**, con el formato `type(scope): summary` y un cuerpo que explique el qué y el porqué. Este repo es personal, así que llevan `Co-Authored-By: Claude` (configurado en `.claude/settings.json`). Los commits de la fase 1 están en español con el formato anterior; no se reescriben.
-- **No hay CI todavía:** proponer un workflow de GitHub Actions que ejecute pytest antes de la fase 2.
+- **Commits en inglés**, con el formato `type(scope): summary` y un cuerpo que explique el qué y el porqué. El autor y el committer son siempre el dueño del repo; nunca llevan `Co-Authored-By: Claude`. Los commits de la fase 1 están en español con el formato anterior; no se reescriben.
+- **La CI solo pasa markdownlint** (`.github/workflows/markdown-lint.yml`): proponer un workflow de GitHub Actions que ejecute pytest antes de la fase 2.
 - **Privacidad:** el repo es público. Nunca aparecen el nombre real de la usuaria experta, la BD (`*.db`, `backups/`) ni el `.env`. Se usa el email noreply en los commits.
 - **Producto:** nada de dosis, tratamientos ni alertas terapéuticas (MDR, regla 11).
-- **Skills de fases:** vienen del plugin `phased-development` (marketplace privado `claude-code-skills-private`): `prepare-phase` para arrancar una fase y `phase-test-plan` para su PDF de pruebas. **Ojo:** `docs/hoja-de-ruta.md` todavía las cita con sus nombres antiguos en español (`preparar-fase`, `plan-pruebas-fase`); hay que actualizarlo.
+- **Skills de fases:** vienen del plugin `phased-development` (marketplace público `claude-code-skills`, activado en `.claude/settings.json`): `prepare-phase` para arrancar una fase y `phase-test-plan` para su PDF de pruebas.
 
 ## 6. Arrancar en local
 
