@@ -29,7 +29,7 @@ Capas: `modelos.py` → `datos/repositorio.py` (único sitio con SQL) → `ia/` 
 
 ## Fases
 
-- Cada fase se arranca con la skill `prepare-phase` y se cierra con `phase-test-plan` (plugin `phased-development` del repo privado `claude-code-skills-private`, activado en `.claude/settings.json`). Sus datos, en «Skills de fases».
+- Cada fase se arranca con la skill `prepare-phase` y se cierra con `phase-test-plan` (plugin `phased-development` del repo público `claude-code-skills`, activado en `.claude/settings.json`). Sus datos, en «Skills de fases».
 
 ## Skills de fases
 

@@ -1,13 +1,13 @@
 {
   "extraKnownMarketplaces": {
-    "claude-code-skills-private": {
+    "claude-code-skills": {
       "source": {
         "source": "github",
-        "repo": "joseantoniopastorrivera-dev/claude-code-skills-private"
+        "repo": "joseantoniopastorrivera-dev/claude-code-skills"
       }
     }
   },
   "enabledPlugins": {
-    "phased-development@claude-code-skills-private": true
+    "phased-development@claude-code-skills": true
   }
 }
